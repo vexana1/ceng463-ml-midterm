@@ -1,0 +1,35 @@
+{
+  "best_params": {
+    "DecisionTree": {
+      "model__ccp_alpha": "0.001",
+      "model__class_weight": "'balanced'",
+      "model__criterion": "'gini'",
+      "model__max_depth": "9",
+      "model__min_samples_leaf": "10"
+    },
+    "RandomForest": {
+      "model__class_weight": "'balanced_subsample'",
+      "model__max_depth": "None",
+      "model__max_features": "0.3",
+      "model__min_samples_leaf": "5"
+    },
+    "AdaBoost": {
+      "model__estimator": "DecisionTreeClassifier(max_depth=2)",
+      "model__learning_rate": "1.0",
+      "model__n_estimators": "400"
+    },
+    "GradientBoosting": {
+      "model__learning_rate": "0.3",
+      "model__max_depth": "3",
+      "model__n_estimators": "400",
+      "model__subsample": "1.0"
+    }
+  },
+  "thresholds_oof": {
+    "LogReg (reference)": 0.66,
+    "DecisionTree": 0.76,
+    "RandomForest": 0.48,
+    "AdaBoost": 0.44,
+    "GradientBoosting": 0.22
+  }
+}
