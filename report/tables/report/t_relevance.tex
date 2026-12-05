@@ -1,0 +1,10 @@
+\begin{tabular}{p{2.2cm}p{1.8cm}p{3cm}p{2.4cm}p{1.6cm}}
+\toprule
+Model family & Imputation & Scaling & Categorical encoding & Fit on train fold only \\
+\midrule
+Logistic Regression & needed & needed (coef. scale, regularisation) & needed & yes \\
+Naive Bayes & needed & not needed (Gaussian NB per-feature variance) & needed (or CategoricalNB) & yes \\
+k-NN & needed & critical (distance) & needed & yes \\
+Trees / ensembles & needed by sklearn trees* & not needed (split invariance) & one-hot or ordinal & yes \\
+\bottomrule
+\end{tabular}

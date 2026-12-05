@@ -1,0 +1,12 @@
+\begin{tabular}{lcc}
+\toprule
+Procedure & ROC-AUC & Macro-F1 \\
+\midrule
+VALID: pipeline (no duration) & 0.762 $\pm$ 0.005 & 0.608 $\pm$ 0.003 \\
+INVALID-A: + 'duration' (post-outcome feature) & 0.909 $\pm$ 0.008 & 0.728 $\pm$ 0.007 \\
+VALID: select k=20 inside folds (n=500) & 0.741 $\pm$ 0.062 & 0.592 $\pm$ 0.044 \\
+INVALID-B: scale+select k=20 on all rows (n=500) & 0.848 $\pm$ 0.071 & 0.662 $\pm$ 0.058 \\
+VALID: select k=20 inside folds (n=27126) & 0.750 $\pm$ 0.005 & 0.594 $\pm$ 0.003 \\
+INVALID-B: scale+select k=20 on all rows (n=27126) & 0.751 $\pm$ 0.006 & 0.594 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}

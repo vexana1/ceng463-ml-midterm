@@ -1,0 +1,35 @@
+\begin{tabular}{lrlrlr}
+\toprule
+criterion & factor & winner & winner\_score & runner\_up & margin \\
+\midrule
+performance & 0.0000 & LogReg & 0.8876 & NaiveBayes & 0.1711 \\
+performance & 0.5000 & LogReg & 0.8293 & DecisionTree & 0.1224 \\
+performance & 1.5000 & LogReg & 0.7711 & DecisionTree & 0.0125 \\
+performance & 2.0000 & DecisionTree & 0.7735 & RandomForest & 0.0013 \\
+robustness & 0.0000 & LogReg & 0.8172 & DecisionTree & 0.0304 \\
+robustness & 0.5000 & LogReg & 0.8046 & DecisionTree & 0.0449 \\
+robustness & 1.5000 & LogReg & 0.7861 & DecisionTree & 0.0659 \\
+robustness & 2.0000 & LogReg & 0.7792 & RandomForest & 0.0450 \\
+interpretability & 0.0000 & DecisionTree & 0.7799 & LogReg & 0.0218 \\
+interpretability & 0.5000 & LogReg & 0.7777 & DecisionTree & 0.0205 \\
+interpretability & 1.5000 & LogReg & 0.8087 & DecisionTree & 0.0874 \\
+interpretability & 2.0000 & LogReg & 0.8212 & DecisionTree & 0.1143 \\
+training\_cost & 0.0000 & LogReg & 0.7845 & RandomForest & 0.0593 \\
+training\_cost & 0.5000 & LogReg & 0.7897 & DecisionTree & 0.0582 \\
+training\_cost & 1.5000 & LogReg & 0.7988 & DecisionTree & 0.0548 \\
+training\_cost & 2.0000 & LogReg & 0.8029 & DecisionTree & 0.0533 \\
+inference\_cost & 0.0000 & LogReg & 0.7797 & RandomForest & 0.0434 \\
+inference\_cost & 0.5000 & LogReg & 0.7873 & DecisionTree & 0.0596 \\
+inference\_cost & 1.5000 & LogReg & 0.8010 & DecisionTree & 0.0535 \\
+inference\_cost & 2.0000 & LogReg & 0.8071 & DecisionTree & 0.0508 \\
+simplicity & 0.0000 & LogReg & 0.7716 & DecisionTree & 0.0257 \\
+simplicity & 0.5000 & LogReg & 0.7836 & DecisionTree & 0.0419 \\
+simplicity & 1.5000 & LogReg & 0.8042 & DecisionTree & 0.0696 \\
+simplicity & 2.0000 & LogReg & 0.8131 & DecisionTree & 0.0816 \\
+scheme: performance only & NaN & RandomForest & 1.0000 & GradientBoosting & 0.1284 \\
+scheme: performance + robustness & NaN & RandomForest & 1.0000 & DecisionTree & 0.2657 \\
+scheme: equal weights & NaN & LogReg & 0.8750 & DecisionTree & 0.1289 \\
+scheme: deployment-oriented & NaN & LogReg & 0.8209 & DecisionTree & 0.0345 \\
+scheme: explainability-oriented & NaN & LogReg & 0.8667 & DecisionTree & 0.2205 \\
+\bottomrule
+\end{tabular}

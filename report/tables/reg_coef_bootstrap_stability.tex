@@ -1,0 +1,37 @@
+\begin{tabular}{llrrr}
+\toprule
+ &  & coef\_mean & coef\_std & pct\_zero \\
+model & feature &  &  &  \\
+\midrule
+\multirow[t]{5}{*}{OLS} & AveRooms & -0.2782 & 0.0328 & 0.0000 \\
+ & AveBedrms & 0.3101 & 0.0335 & 0.0000 \\
+ & Latitude & -0.8894 & 0.0220 & 0.0000 \\
+ & Longitude & -0.8602 & 0.0228 & 0.0000 \\
+ & MedInc & 0.8577 & 0.0213 & 0.0000 \\
+\cline{1-5}
+\multirow[t]{5}{*}{Ridge (CV alpha)} & AveRooms & -0.2782 & 0.0328 & 0.0000 \\
+ & AveBedrms & 0.3100 & 0.0334 & 0.0000 \\
+ & Latitude & -0.8887 & 0.0220 & 0.0000 \\
+ & Longitude & -0.8596 & 0.0228 & 0.0000 \\
+ & MedInc & 0.8577 & 0.0213 & 0.0000 \\
+\cline{1-5}
+\multirow[t]{5}{*}{Ridge (alpha=30.0)} & AveRooms & -0.2738 & 0.0309 & 0.0000 \\
+ & AveBedrms & 0.3034 & 0.0315 & 0.0000 \\
+ & Latitude & -0.8592 & 0.0207 & 0.0000 \\
+ & Longitude & -0.8302 & 0.0216 & 0.0000 \\
+ & MedInc & 0.8566 & 0.0201 & 0.0000 \\
+\cline{1-5}
+\multirow[t]{5}{*}{Lasso (CV alpha)} & AveRooms & -0.2737 & 0.0326 & 0.0000 \\
+ & AveBedrms & 0.3055 & 0.0331 & 0.0000 \\
+ & Latitude & -0.8839 & 0.0219 & 0.0000 \\
+ & Longitude & -0.8546 & 0.0227 & 0.0000 \\
+ & MedInc & 0.8557 & 0.0211 & 0.0000 \\
+\cline{1-5}
+\multirow[t]{5}{*}{Lasso (alpha=0.02)} & AveRooms & -0.0827 & 0.0252 & 0.0000 \\
+ & AveBedrms & 0.1099 & 0.0223 & 0.0000 \\
+ & Latitude & -0.6618 & 0.0200 & 0.0000 \\
+ & Longitude & -0.6223 & 0.0206 & 0.0000 \\
+ & MedInc & 0.7684 & 0.0167 & 0.0000 \\
+\cline{1-5}
+\bottomrule
+\end{tabular}
