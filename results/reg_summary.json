@@ -1,0 +1,22 @@
+{
+  "best_params": {
+    "Ridge": {
+      "model__alpha": 0.6309573444801936
+    },
+    "Lasso": {
+      "model__alpha": 0.00046415888336127773
+    },
+    "DecisionTree": {
+      "model__max_depth": null,
+      "model__min_samples_leaf": 20
+    },
+    "RandomForest": {
+      "model__max_depth": null,
+      "model__max_features": 0.33,
+      "model__min_samples_leaf": 1
+    }
+  },
+  "best_by_cv_rmse": "RandomForest",
+  "target_cap": 5.00001,
+  "n_capped": 965
+}
