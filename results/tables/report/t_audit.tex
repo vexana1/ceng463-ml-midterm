@@ -1,0 +1,23 @@
+\begin{tabular}{llrrrrrp{6.5cm}}
+\toprule
+Column & Type & Unique & Unknown (\%) & Min & Median & Max & Note \\
+\midrule
+age & numeric & 77 & 0.0 & 18.000000 & 39.000000 & 95.000000 &  \\
+job & categorical & 12 & 0.6 &  &  &  &  \\
+marital & categorical & 3 & 0.0 &  &  &  &  \\
+education & categorical & 4 & 4.1 &  &  &  &  \\
+default & binary & 2 & 0.0 &  &  &  &  \\
+balance & numeric & 7168 & 0.0 & -8019.000000 & 448.000000 & 102127.000000 & negative values present (3766 rows): overdrafts, valid but heavy-tailed \\
+housing & binary & 2 & 0.0 &  &  &  &  \\
+loan & binary & 2 & 0.0 &  &  &  &  \\
+contact & categorical & 3 & 28.8 &  &  &  &  \\
+day & numeric & 31 & 0.0 & 1.000000 & 16.000000 & 31.000000 & day-of-month; rows are time-ordered (May 2008 - Nov 2010) \\
+month & categorical & 12 & 0.0 &  &  &  & proxy for time/campaign period \\
+duration & numeric & 1573 & 0.0 & 0.000000 & 180.000000 & 4918.000000 & known only AFTER the call -> target leakage, excluded from valid models \\
+campaign & numeric & 48 & 0.0 & 1.000000 & 2.000000 & 63.000000 & heavy right tail (max 63 contacts) \\
+pdays & numeric & 559 & 0.0 & -1.000000 & -1.000000 & 871.000000 & -1 is a sentinel = never contacted before (81.7\% of rows) \\
+previous & numeric & 41 & 0.0 & 0.000000 & 0.000000 & 275.000000 & heavy right tail (max 275) \\
+poutcome & categorical & 4 & 81.7 &  &  &  & 'unknown' = no previous campaign (structural, kept as category) \\
+y & binary & 2 & 0.0 &  &  &  &  \\
+\bottomrule
+\end{tabular}
