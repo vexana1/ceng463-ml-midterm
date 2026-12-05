@@ -1,0 +1,54 @@
+{
+  "frozen_at": "2026-12-05 16:32:17",
+  "candidates": {
+    "LogReg": {
+      "model_file": "clf_LogReg.joblib",
+      "threshold": 0.66,
+      "sha256_of_model_file": "c9d4959ee8e60614"
+    },
+    "NaiveBayes": {
+      "model_file": "clf_NaiveBayes.joblib",
+      "threshold": 0.55,
+      "sha256_of_model_file": "456dfcbedb51dd57"
+    },
+    "DecisionTree": {
+      "model_file": "trees_DecisionTree.joblib",
+      "threshold": 0.76,
+      "sha256_of_model_file": "b5bfe570d2a134d2"
+    },
+    "RandomForest": {
+      "model_file": "trees_RandomForest.joblib",
+      "threshold": 0.48,
+      "sha256_of_model_file": "d0a12e0433f28649"
+    },
+    "GradientBoosting": {
+      "model_file": "trees_GradientBoosting.joblib",
+      "threshold": 0.22,
+      "sha256_of_model_file": "80364e77dcdcc722"
+    }
+  },
+  "selection_rule": "maximise weighted multi-criteria score (normalised criteria) with the weights below",
+  "weights": {
+    "performance": 0.4,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "training_cost": 0.075,
+    "inference_cost": 0.075,
+    "simplicity": 0.1
+  },
+  "interpretability_scores": {
+    "LogReg": 5,
+    "NaiveBayes": 4,
+    "DecisionTree": 3,
+    "RandomForest": 2,
+    "GradientBoosting": 1
+  },
+  "simplicity_scores": {
+    "LogReg": 5,
+    "NaiveBayes": 5,
+    "DecisionTree": 4,
+    "RandomForest": 3,
+    "GradientBoosting": 2
+  },
+  "selected_model": "LogReg"
+}
