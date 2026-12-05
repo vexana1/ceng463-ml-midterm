@@ -1,0 +1,14 @@
+\begin{tabular}{rlrrrrl}
+\toprule
+leaf & rule & n\_train & train\_yes\_rate & n\_val & val\_yes\_rate & predicted \\
+\midrule
+14 & poutcome\_success > 0.50 AND campaign > 6.50 AND campaign > 10.00 & 1 & 1.0000 & 0 & NaN & yes \\
+11 & poutcome\_success > 0.50 AND campaign <= 6.50 AND housing\_no > 0.50 & 601 & 0.7005 & 224 & 0.7143 & yes \\
+10 & poutcome\_success > 0.50 AND campaign <= 6.50 AND housing\_no <= 0.50 & 281 & 0.5267 & 86 & 0.5698 & yes \\
+3 & poutcome\_success <= 0.50 AND contact\_missing <= 0.50 AND housing\_yes <= 0.50 & 9216 & 0.1602 & 3048 & 0.1634 & yes \\
+4 & poutcome\_success <= 0.50 AND contact\_missing <= 0.50 AND housing\_yes > 0.50 & 9234 & 0.0860 & 3091 & 0.0841 & no \\
+6 & poutcome\_success <= 0.50 AND contact\_missing > 0.50 AND marital\_married <= 0.50 & 3028 & 0.0581 & 949 & 0.0495 & no \\
+7 & poutcome\_success <= 0.50 AND contact\_missing > 0.50 AND marital\_married > 0.50 & 4755 & 0.0330 & 1642 & 0.0268 & no \\
+13 & poutcome\_success > 0.50 AND campaign > 6.50 AND campaign <= 10.00 & 10 & 0.0000 & 2 & 0.0000 & no \\
+\bottomrule
+\end{tabular}

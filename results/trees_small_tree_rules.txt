@@ -1,0 +1,22 @@
+|--- poutcome_success <= 0.50
+|   |--- contact_missing <= 0.50
+|   |   |--- housing_yes <= 0.50
+|   |   |   |--- weights: [4382.65, 6309.17] class: 1
+|   |   |--- housing_yes >  0.50
+|   |   |   |--- weights: [4779.01, 3393.96] class: 0
+|   |--- contact_missing >  0.50
+|   |   |--- marital_married <= 0.50
+|   |   |   |--- weights: [1614.90, 752.31] class: 0
+|   |   |--- marital_married >  0.50
+|   |   |   |--- weights: [2603.54, 671.10] class: 0
+|--- poutcome_success >  0.50
+|   |--- campaign <= 6.50
+|   |   |--- housing_no <= 0.50
+|   |   |   |--- weights: [75.31, 632.63] class: 1
+|   |   |--- housing_no >  0.50
+|   |   |   |--- weights: [101.92, 1799.57] class: 1
+|   |--- campaign >  6.50
+|   |   |--- campaign <= 10.00
+|   |   |   |--- weights: [5.66, 0.00] class: 0
+|   |   |--- campaign >  10.00
+|   |   |   |--- weights: [0.00, 4.27] class: 1
