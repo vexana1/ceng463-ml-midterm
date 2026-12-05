@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+# personal / course material (not part of the submission repo)
+NOTLAR.md
+Screenshot_*.png
+teams not.txt
+CENG463_Fall_2026_27_TakeHome.pdf
+# regenerable model binaries
+results/models/
+CLAUDE.md
