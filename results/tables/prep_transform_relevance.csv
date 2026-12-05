@@ -1,0 +1,5 @@
+,imputation,scaling,categorical encoding,fit on train fold only
+Logistic Regression,needed,"needed (coef. scale, regularisation)",needed,yes
+Naive Bayes,needed,not needed (Gaussian NB per-feature variance),needed (or CategoricalNB),yes
+k-NN,needed,critical (distance),needed,yes
+Trees / ensembles,needed by sklearn trees*,not needed (split invariance),one-hot or ordinal,yes
