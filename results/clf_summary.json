@@ -1,0 +1,29 @@
+{
+  "best_params": {
+    "LogReg": {
+      "model__C": 10,
+      "model__class_weight": "balanced"
+    },
+    "NaiveBayes": {
+      "model": "BernoulliNB()",
+      "model__alpha": 0.01,
+      "prep": "ColumnTransformer(transformers=[('num',\n                                 Pipeline(steps=[('impute',\n                                                  SimpleImputer(add_indicator=True,\n                                                                strategy='median')),\n                                                 ('bin',\n                                                  KBinsDiscretizer(encode='onehot-dense',\n                                                                   quantile_method='averaged_inverted_cdf'))]),\n                                 ['age', 'balance', 'day', 'campaign', 'pdays',\n                                  'previous']),\n                                ('cat',\n                                 Pipeline(steps=[('impute',\n                                                  SimpleImputer(fill_value='missing',\n                                                                strategy='constant')),\n                                                 ('onehot',\n                                                  OneHotEncoder(handle_unknown='ignore',\n                                                                sparse_output=False))]),\n                                 ['job', 'marital', 'education', 'default',\n                                  'housing', 'loan', 'contact', 'month',\n                                  'poutcome'])])"
+    },
+    "kNN": {
+      "model__n_neighbors": 5,
+      "model__weights": "uniform"
+    }
+  },
+  "cv_best_macro_f1": {
+    "LogReg": 0.6084538746777612,
+    "NaiveBayes": 0.6485264981311085,
+    "kNN": 0.6133864777570637
+  },
+  "chosen_thresholds_oof": {
+    "LogReg": 0.66,
+    "NaiveBayes": 0.55,
+    "kNN": 0.21
+  },
+  "strongest_non_tree": "LogReg",
+  "selection_rule": "best CV Macro-F1 hyper-parameters + threshold maximising OOF Macro-F1"
+}
