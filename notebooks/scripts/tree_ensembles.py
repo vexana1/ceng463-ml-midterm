@@ -81,7 +81,7 @@ for leaf, g in dt_tab[(dt_tab.criterion == dt_gs.best_params_["model__criterion"
     axes[1].plot(g.depth, g.cv_macro_f1, "o-", label=f"min_samples_leaf={leaf}")
 axes[1].set_xlabel("max_depth (30 = unlimited)"); axes[1].set_title("Leaf size regularises deep trees (CV)")
 for ax in axes: ax.set_ylabel("Macro-F1"); ax.legend(fontsize=8); ax.grid(alpha=.3)
-fig.savefig(FIGURES / "trees_dt_complexity.png"); plt.show()
+plt.show()
 
 # %%
 # A small, readable tree (depth 3) for interpretation of decision paths
@@ -172,7 +172,7 @@ for ax, f in zip(axes, ["n_estimators", "max_depth", "max_features"]):
     ax.set_xticks(list(x)); ax.set_xticklabels([("None" if v in (99, "99") else v) for v in g.value]); ax.set_xlabel(f)
     ax.set_ylabel("Macro-F1 (threshold 0.5)"); ax.legend(loc="upper left", fontsize=8); ax.grid(alpha=.3)
 fig.suptitle("Random Forest: training vs validation behaviour")
-fig.savefig(FIGURES / "trees_rf_factors.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (d) Boosting: AdaBoost and Gradient Boosting – number of estimators and learning rate
@@ -264,7 +264,7 @@ axes[0].set_ylim(0.5, 1); axes[0].legend(fontsize=8); axes[0].set_title("Validat
 axes[1].bar(idx, c["train_time_s"]); axes[1].set_yscale("log"); axes[1].set_title("Training time (s, log)")
 axes[2].bar(idx, c["inference_time_ms_per_1k"]); axes[2].set_yscale("log"); axes[2].set_title("Inference time (ms per 1,000 rows, log)")
 for ax in axes: ax.set_xticks(idx); ax.set_xticklabels(c.index, rotation=25, ha="right", fontsize=8); ax.grid(axis="y", alpha=.3)
-fig.savefig(FIGURES / "trees_comparison.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (e) Feature importance: built-in (impurity, MDI) vs. permutation importance on validation data
@@ -312,7 +312,7 @@ for ax, name in zip(axes, ["DecisionTree", "RandomForest", "GradientBoosting", "
     ax.set_yticks(y); ax.set_yticklabels(order); ax.set_title(name); ax.axvline(0, c="k", lw=.5)
 axes[0].legend(fontsize=8)
 fig.suptitle("Built-in (impurity) vs permutation importance on validation data")
-fig.savefig(FIGURES / "trees_feature_importance.png"); plt.show()
+plt.show()
 
 # %%
 # Controlled demonstration of a misleading-importance case: add a pure-noise continuous column

@@ -16,7 +16,7 @@ from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 
-from src.config import SEED, TABLES, FIGURES, CV_FOLDS, SPLITS_DIR
+from src.config import SEED, FIGURES, CV_FOLDS, SPLITS_DIR
 from src.data import (load_bank_raw, clean_bank, make_split, save_split, load_bank_split,
                       NUMERIC, CATEGORICAL, TARGET)
 from src.pipeline import make_preprocessor, make_model_pipeline
@@ -103,7 +103,7 @@ for ax, c in zip(axes.ravel(), num_cols):
     ax.set_title(c); ax.set_yscale("log")
 axes.ravel()[-1].bar(cls.index, cls["count"], color=["#4C72B0", "#DD8452"]); axes.ravel()[-1].set_title("y (class counts)")
 fig.suptitle("Bank Marketing – numeric distributions (log count)")
-fig.savefig(FIGURES / "prep_numeric_distributions.png"); plt.show()
+plt.show()
 
 # %%
 # Problematic predictor check: how strongly does 'duration' alone separate the classes?
@@ -165,7 +165,7 @@ for ax, n in zip(axes, (len(y), 2000, 300)):
         ax.hist(d[d.sampling == samp].abs_dev_pp, bins=30, alpha=.7, label=samp, color=col)
     ax.set_title(f"n = {n}: test-set |pos. rate − overall| (pp)"); ax.set_xlabel("percentage points")
 axes[0].legend()
-fig.savefig(FIGURES / "prep_stratified_vs_random.png"); plt.show()
+plt.show()
 
 # %%
 # Smallest number of positives in a test part at n=300 (failure mode of random sampling for rare classes)
@@ -280,7 +280,7 @@ colors = ["#C44E52" if i.startswith("INVALID") else "#4C72B0" for i in lk.index]
 ax.barh(lk.index, lk.roc_auc_mean, xerr=lk.roc_auc_std, color=colors)
 ax.set_xlabel("5-fold CV ROC-AUC (training partition)"); ax.invert_yaxis(); ax.set_xlim(0.4, 1.0)
 ax.set_title("Leakage demonstration (red = deliberately INVALID)")
-fig.savefig(FIGURES / "prep_leakage_demo.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # _Interpretation: see the report._

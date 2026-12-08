@@ -13,7 +13,8 @@ data/raw/            Bank Marketing (UCI, CC BY 4.0) and California Housing (sci
 data/splits/         row indices of the fixed train/validation/test partitions (seed 42)
 results/tables/      the result tables behind the report's tables (.csv); all other
                      intermediate tables are shown in the executed notebooks
-results/figures/     all figures (.png)
+results/figures/     the six figures used in the report (.png); all other plots are shown
+                     in the executed notebooks
 report/              IEEE-style LaTeX report (main.tex) and the six figures it uses
 tools/               py2nb.py (builds notebooks from notebooks/scripts), classification_summary.py
 ```

@@ -29,7 +29,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import (ConfusionMatrixDisplay, RocCurveDisplay, PrecisionRecallDisplay,
                              f1_score, confusion_matrix)
 
-from src.config import SEED, TABLES, FIGURES, CV_FOLDS, ROOT
+from src.config import SEED, CV_FOLDS, ROOT
 from src.data import load_bank_split, NUMERIC, CATEGORICAL
 from src.pipeline import make_preprocessor, make_model_pipeline
 from src.utils import save_table, save_json, binary_report, scores_of, RandomOversampler
@@ -131,7 +131,7 @@ for w, g in r.groupby("weights"):
     axes[2].plot(g["n_neighbors"], g["train_macro_f1"], "x--", alpha=.6, label=f"{w} (training folds)")
 axes[2].set_xlabel("n_neighbors"); axes[2].set_title("k-NN"); axes[2].legend(fontsize=8)
 for ax in axes: ax.set_ylabel("Macro-F1"); ax.grid(alpha=.3)
-fig.savefig(FIGURES / "clf_hyperparameter_effects.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (c) Finalised candidates: CV and validation metrics
@@ -161,7 +161,7 @@ for ax, (name, p) in zip(axes, val_preds.items()):
     ConfusionMatrixDisplay(confusion_matrix(y_val, p), display_labels=["no", "yes"]).plot(ax=ax, colorbar=False, values_format="d")
     ax.set_title(name)
 fig.suptitle("Confusion matrices – validation set (threshold 0.5)")
-fig.savefig(FIGURES / "clf_confusion_matrices.png"); plt.show()
+plt.show()
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(13, 5))
@@ -170,7 +170,7 @@ for name, s in val_scores.items():
     PrecisionRecallDisplay.from_predictions(y_val, s, ax=axes[1], name=name)
 axes[1].axhline(y_val.mean(), ls=":", c="gray", label="prevalence"); axes[1].legend(fontsize=8)
 axes[0].set_title("ROC – validation"); axes[1].set_title("Precision–Recall – validation")
-fig.savefig(FIGURES / "clf_roc_pr_curves.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ### Decision threshold
@@ -200,7 +200,7 @@ for name, f1s in thr_curves.items():
     ax.plot(thr_grid, f1s, label=f"{name} (best t={chosen_thr[name]:.2f})")
 ax.axvline(0.5, ls=":", c="gray"); ax.set_xlabel("decision threshold"); ax.set_ylabel("OOF Macro-F1 (training CV)")
 ax.legend(); ax.grid(alpha=.3); ax.set_title("Macro-F1 vs. decision threshold")
-fig.savefig(FIGURES / "clf_threshold_curves.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (d) Class imbalance – controlled interventions
@@ -250,7 +250,7 @@ ax.bar(x, imb["macro_f1"], w, label="Macro-F1")
 ax.bar(x + w, imb["recall_yes"], w, label="recall (yes)")
 ax.set_xticks(x); ax.set_xticklabels(lab, fontsize=7.5); ax.set_ylim(0, 1); ax.legend(); ax.grid(axis="y", alpha=.3)
 ax.set_title("Imbalance interventions – validation set (Dummy: accuracy %.3f, recall(yes) 0)" % val_tab.loc["Dummy (majority)", "accuracy"])
-fig.savefig(FIGURES / "clf_imbalance.png"); plt.show()
+plt.show()
 
 # %%
 # Validation metrics of the finalised candidates = tuned hyper-parameters + OOF-chosen threshold
@@ -262,7 +262,7 @@ for ax, name in zip(axes, searches):
     ConfusionMatrixDisplay(confusion_matrix(y_val, pv), display_labels=["no", "yes"]).plot(ax=ax, colorbar=False, values_format="d")
     ax.set_title(f"{name} (t={chosen_thr[name]:.2f})")
 fig.suptitle("Confusion matrices – validation set, OOF-chosen thresholds")
-fig.savefig(FIGURES / "clf_confusion_matrices_tuned_threshold.png"); plt.show()
+plt.show()
 display(pd.DataFrame(tuned_rows).set_index("model").round(4))
 
 # %% [markdown]
@@ -322,7 +322,7 @@ for o, c in (("TN", "#4C72B0"), ("FP", "#DD8452")):
     axes[1].hist(ev.loc[ev.outcome == o, "p_yes"], bins=40, alpha=.6, label=o, color=c, density=True)
 for ax, t in zip(axes, ("actual 'yes'", "actual 'no'")):
     ax.axvline(chosen_thr[cand], ls='--', c='k', lw=1); ax.set_xlabel("predicted P(yes)"); ax.set_title(f"{cand}: score distribution, {t}"); ax.legend()
-fig.savefig(FIGURES / "clf_error_score_distributions.png"); plt.show()
+plt.show()
 
 # %%
 # Persist choices for the tree-ensemble and model-selection notebooks

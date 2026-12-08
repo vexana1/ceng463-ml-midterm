@@ -58,7 +58,7 @@ fig, axes = plt.subplots(1, 2, figsize=(12, 3.8))
 axes[0].hist(df[CAL_TARGET], bins=80, color="#4C72B0"); axes[0].set_title("MedHouseVal (x $100k)")
 axes[0].axvline(cap, c="r", ls="--", label=f"cap: {n_cap} rows"); axes[0].legend()
 axes[1].hist(np.log(df[CAL_TARGET]), bins=80, color="#55A868"); axes[1].set_title("log(MedHouseVal)")
-fig.savefig(FIGURES / "reg_target_distribution.png"); plt.show()
+plt.show()
 
 # %%
 corr = df.corr()
@@ -71,7 +71,7 @@ for i in range(len(corr)):
     for j in range(len(corr)):
         ax.text(j, i, f"{corr.iloc[i, j]:.2f}", ha="center", va="center", fontsize=7)
 fig.colorbar(im); ax.set_title("Pearson correlation (all rows, descriptive)")
-fig.savefig(FIGURES / "reg_correlation.png"); plt.show()
+plt.show()
 
 pairs = (corr.where(np.triu(np.ones(corr.shape, bool), 1)).stack().rename("r").reset_index()
          .assign(abs_r=lambda d: d.r.abs()).sort_values("abs_r", ascending=False))
@@ -83,7 +83,7 @@ fig, axes = plt.subplots(2, 4, figsize=(15, 6))
 for ax, c in zip(axes.ravel(), FEATURES):
     ax.boxplot(df[c], vert=False, flierprops={"markersize": 2}); ax.set_title(c); ax.set_yticks([])
 fig.suptitle("Feature distributions (boxplots; extreme outliers visible in AveRooms, AveBedrms, Population, AveOccup)")
-fig.savefig(FIGURES / "reg_feature_boxplots.png"); plt.show()
+plt.show()
 
 # %%
 tr, va, te = make_california_split(len(df))
@@ -206,7 +206,7 @@ for ax, name in zip(axes, ("Ridge", "Lasso")):
                label=f"chosen alpha = {best[name].best_params_['model__alpha']:.3g}")
     ax.set_xscale("log"); ax.set_xlabel("alpha"); ax.set_ylabel("RMSE (x $100k)"); ax.set_title(f"{name}: CV over alpha")
     ax.legend(); ax.grid(alpha=.3)
-fig.savefig(FIGURES / "reg_alpha_cv.png"); plt.show()
+plt.show()
 
 # %%
 # Coefficient paths on standardised features (fitted on the training partition)
@@ -223,7 +223,7 @@ for ax, name in zip(axes, ("Ridge", "Lasso")):
     ax.axhline(0, c="k", lw=.6); ax.set_xscale("log"); ax.set_xlabel("alpha"); ax.set_ylabel("standardised coefficient")
     ax.set_title(f"{name} coefficient path (dashed: CV-chosen alpha)")
 axes[1].legend(fontsize=8, ncol=2)
-fig.savefig(FIGURES / "reg_coefficient_paths.png"); plt.show()
+plt.show()
 
 # %%
 coef = pd.DataFrame({name: final[name].fit(X_train, y_train).named_steps["model"].coef_
@@ -268,7 +268,7 @@ for ax, (k, arr) in zip(axes, bs.items()):
     ax.set_title(k, fontsize=9); ax.set_xlabel("coef AveRooms"); ax.axhline(0, c="k", lw=.5); ax.axvline(0, c="k", lw=.5)
 axes[0].set_ylabel("coef AveBedrms")
 fig.suptitle(f"Bootstrap ({B} resamples) of the coefficients of two correlated predictors (r = {corr.loc['AveRooms','AveBedrms']:.2f})")
-fig.savefig(FIGURES / "reg_correlated_coef_bootstrap.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (e) Validation metrics, diagnostic plots, residual analysis
@@ -323,7 +323,7 @@ sc = ax.scatter(ev.Longitude, ev.Latitude, c=ev.residual, cmap="RdBu", vmin=-2, 
 ax.scatter(top.Longitude, top.Latitude, facecolors="none", edgecolors="k", s=80, label="10 largest |residual|")
 fig.colorbar(sc, label="residual (x $100k)"); ax.legend(); ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")
 ax.set_title(f"{best_name}: spatial distribution of validation residuals")
-fig.savefig(FIGURES / "reg_residual_map.png"); plt.show()
+plt.show()
 
 # %%
 save_json({"best_params": {k: v.best_params_ for k, v in best.items()}, "best_by_cv_rmse": best_name,

@@ -73,7 +73,7 @@ for ax, m in zip(axes, ["macro_f1@thr", "pr_auc"]):
     ax.boxplot(data, tick_labels=order, showmeans=True)
     for i, v in enumerate(data): ax.scatter(np.full(len(v), i + 1) + np.random.RandomState(i).uniform(-.08, .08, len(v)), v, s=12, c="k", alpha=.6)
     ax.set_title(f"{m} across the {CV_FOLDS} CV folds"); ax.tick_params(axis="x", rotation=20); ax.grid(alpha=.3)
-fig.savefig(FIGURES / "selection_cv_folds.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (b) Controlled robustness study on validation data
@@ -191,7 +191,7 @@ for ax, src in zip(axes, ["validation", "OOF training"]):
     ax.hist(dd, bins=60, color="#4C72B0", alpha=.8); ax.axvline(0, c="k", lw=1)
     ax.axvline(lo, c="r", ls="--"); ax.axvline(hi, c="r", ls="--", label=f"95% CI [{lo:.4f}, {hi:.4f}]")
     ax.set_title(f"{src}: Macro-F1({A_name}) − Macro-F1({B_name}), B={B}"); ax.set_xlabel("Δ Macro-F1"); ax.legend(fontsize=8)
-fig.savefig(FIGURES / "selection_paired_bootstrap.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (d) Multi-criteria selection table and weight-sensitivity analysis
@@ -287,7 +287,7 @@ axes[0].set_xlabel("weight on predictive performance (others fixed, then renorma
 axes[0].set_title("Sensitivity of the ranking to the performance weight"); axes[0].legend(fontsize=8); axes[0].grid(alpha=.3)
 win_freq.plot.bar(ax=axes[1]); axes[1].set_ylabel("share of weight vectors where the model wins")
 axes[1].set_title("Random-weight sensitivity (10,000 draws)"); axes[1].tick_params(axis="x", rotation=20); axes[1].legend(fontsize=8)
-fig.savefig(FIGURES / "selection_weight_sensitivity.png"); plt.show()
+plt.show()
 
 # %% [markdown]
 # ## (e) Freeze, then a single evaluation on the untouched test partition
@@ -327,7 +327,7 @@ for ax, (name, yhat) in zip(axes, test_pred.items()):
     ConfusionMatrixDisplay(confusion_matrix(y_test, yhat), display_labels=["no", "yes"]).plot(ax=ax, colorbar=False, values_format="d")
     ax.set_title(name + (" (selected)" if name == selected else ""), fontsize=10)
 fig.suptitle("Final, single test-set evaluation of all frozen candidates")
-fig.savefig(FIGURES / "selection_test_confusion_matrices.png"); plt.show()
+plt.show()
 
 # %%
 # Paired bootstrap on the test predictions as well (selected vs. each other candidate), for the uncertainty of the final claim
