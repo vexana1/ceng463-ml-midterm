@@ -53,30 +53,30 @@ A good test score does not mean much if the pipeline that produced it leaks info
 There are no empty cells, but missing information is encoded as the string \texttt{unknown}: 28.8\% of \texttt{contact}, 4.1\% of \texttt{education} and 0.6\% of \texttt{job}. In \texttt{poutcome} the same word appears in 81.7\% of rows, but there it means that the client was never contacted in an earlier campaign, so it is a valid category rather than a missing value. \texttt{pdays} uses $-1$ for the same situation. Treating that $-1$ as a number would place these clients ``closer'' to recently contacted ones, so it is recoded as missing and an indicator column is added. Table~\ref{tab:audit} gives the full audit.
 
 \begin{table}[!htb]\centering
-\caption{Bank Marketing audit (raw file, 45{,}211 rows). Unknown = share of the string \texttt{unknown}; range = min / median / max.}
+\caption{Bank Marketing audit (raw file, 45{,}211 rows). Unknown = share of the string \texttt{unknown}. Values: min / median / max for numeric columns, most frequent value and its share for categorical ones.}
 \label{tab:audit}
 \begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{llrrll}
 \toprule
-Column & Type & Unique & Unknown (\%) & Range & Note \\
+Column & Type & Unique & Unknown (\%) & Values & Note \\
 \midrule
-age & numeric & 77 & -- & 18 / 39 / 95 &  \\
-job & categorical & 12 & 0.6 & -- & unknown $\rightarrow$ missing \\
-marital & categorical & 3 & -- & -- &  \\
-education & categorical & 4 & 4.1 & -- & unknown $\rightarrow$ missing \\
-default & binary & 2 & -- & -- &  \\
-balance & numeric & 7168 & -- & -8019 / 448 / 102127 & negative = overdraft; heavy tail \\
-housing & binary & 2 & -- & -- &  \\
-loan & binary & 2 & -- & -- &  \\
-contact & categorical & 3 & 28.8 & -- & unknown $\rightarrow$ missing \\
-day & numeric & 31 & -- & 1 / 16 / 31 & day of month; rows ordered in time \\
-month & categorical & 12 & -- & -- & campaign calendar \\
-duration & numeric & 1573 & -- & 0 / 180 / 4918 & known only after the call: leakage, excluded \\
-campaign & numeric & 48 & -- & 1 / 2 / 63 & heavy right tail \\
-pdays & numeric & 559 & -- & -1 / -1 / 871 & $-1$ = never contacted (81.7\%) \\
-previous & numeric & 41 & -- & 0 / 0 / 275 & heavy right tail \\
-poutcome & categorical & 4 & 81.7 & -- & unknown = no previous campaign \\
-y & binary & 2 & -- & -- & target: 11.7\% yes \\
+age & numeric & 77 & 0 & 18 / 39 / 95 & plausible range \\
+job & categorical & 12 & 0.6 & blue-collar (21.5\%) & unknown $\rightarrow$ missing \\
+marital & categorical & 3 & 0 & married (60.2\%) & complete \\
+education & categorical & 4 & 4.1 & secondary (51.3\%) & unknown $\rightarrow$ missing \\
+default & binary & 2 & 0 & no (98.2\%) & almost constant \\
+balance & numeric & 7168 & 0 & -8019 / 448 / 102127 & negative = overdraft; heavy tail \\
+housing & binary & 2 & 0 & yes (55.6\%) & complete \\
+loan & binary & 2 & 0 & no (84.0\%) & complete \\
+contact & categorical & 3 & 28.8 & cellular (64.8\%) & unknown $\rightarrow$ missing \\
+day & numeric & 31 & 0 & 1 / 16 / 31 & day of month; rows ordered in time \\
+month & categorical & 12 & 0 & may (30.4\%) & campaign calendar \\
+duration & numeric & 1573 & 0 & 0 / 180 / 4918 & known only after the call: leakage, excluded \\
+campaign & numeric & 48 & 0 & 1 / 2 / 63 & heavy right tail \\
+pdays & numeric & 559 & 0 & -1 / -1 / 871 & $-1$ = never contacted (81.7\%) \\
+previous & numeric & 41 & 0 & 0 / 0 / 275 & heavy right tail \\
+poutcome & categorical & 4 & 81.7 & unknown (81.7\%) & unknown = no previous campaign \\
+y & binary & 2 & 0 & no (88.3\%) & target: 11.7\% yes \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
