@@ -1,5 +1,7 @@
 # CENG 463 – Machine Learning: Take-Home Midterm (Fall 2026)
 
+**Enes Doğan** – 333078023 – Izmir Institute of Technology
+
 Leakage-aware study of classification (UCI Bank Marketing), regression (California Housing),
 tree ensembles, robustness and model selection.
 
@@ -14,6 +16,8 @@ results/tables/      the result tables behind the report's tables (.csv); all ot
                      intermediate tables are shown in the executed notebooks
 results/figures/     the six figures used in the report (.png); all other plots are shown
                      in the executed notebooks
+results/models/      fitted models (.joblib), created when the notebooks run; not included
+                     because of their size (about 57 MB)
 report/              IEEE-style LaTeX report (main.tex) and the six figures it uses
 tools/               classification_summary.py (validation summary of all eight classifiers)
 ```

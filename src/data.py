@@ -9,7 +9,7 @@ TARGET = "y"
 
 # 'unknown' that really means "value not recorded"
 UNKNOWN_AS_MISSING = ["job", "education", "contact"]
-# 'duration' is only known after the call ends -> target leakage (Moro et al., 2011)
+# 'duration' is only known after the call ends, so using it would leak the target
 LEAKY = ["duration"]
 
 NUMERIC = ["age", "balance", "day", "campaign", "pdays", "previous"]
