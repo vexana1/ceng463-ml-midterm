@@ -1,5 +1,0 @@
-,P(win) - Dirichlet around chosen weights,P(win) - uniform random weights
-DecisionTree,0.0959,0.0561
-LogReg,0.7443,0.9197
-NaiveBayes,0.0,0.0013
-RandomForest,0.1598,0.0229

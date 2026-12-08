@@ -62,7 +62,7 @@ folds = pd.DataFrame(fold_rows)
 cv_summary = folds.drop(columns="fold").groupby("model").agg(["mean", "std"])
 cv_summary.columns = [f"{a}_{b}" for a, b in cv_summary.columns]
 cv_summary = save_table(cv_summary.sort_values("macro_f1@thr_mean", ascending=False), "selection_cv_summary")
-save_table(folds, "selection_cv_folds", index=False)
+folds
 cv_summary.round(4)
 
 # %%
@@ -120,7 +120,7 @@ for s in NOISE:
                              "macro_f1": f1_score(y_val, p >= THR[name], average="macro"), "roc_auc": roc_auc_score(y_val, p)})
 rob = pd.DataFrame(rob_rows)
 rob_summary = rob.groupby(["scenario", "model", "severity"])["macro_f1"].agg(["mean", "std"]).unstack("severity")
-save_table(rob_summary, "selection_robustness")
+rob_summary
 rob_summary.round(4)
 
 # %%
@@ -141,7 +141,7 @@ curve = rob[rob.scenario == "missing values"].groupby(["model", "severity"])["ma
 auc_curve = pd.Series(np.trapezoid(curve.values, x=curve.columns.values, axis=1) / (max(SEVERITIES) - min(SEVERITIES)), index=curve.index)
 rob_metric = pd.DataFrame({"clean_macro_f1": base, "macro_f1@30%missing": at30, "retained@30%": at30 / base,
                            "mean_macro_f1_over_curve": auc_curve})
-save_table(rob_metric, "selection_robustness_summary")
+rob_metric
 rob_metric.round(4)
 
 # %% [markdown]
@@ -181,7 +181,7 @@ for src, y, P in (("validation", yv, pred_val), ("OOF training", yt, pred_oof)):
         boot_rows.append({"data": src, "A": A_name, "B": other, "n_rows": len(y), "B_resamples": B, "delta_observed": obs,
                           "ci95_low": lo, "ci95_high": hi, "P(delta<=0)": (dd <= 0).mean(), "CI_excludes_0": (lo > 0) or (hi < 0)})
         dists[(src, other)] = dd
-boot = save_table(pd.DataFrame(boot_rows).set_index(["data", "B"]), "selection_paired_bootstrap")
+boot = pd.DataFrame(boot_rows).set_index(["data", "B"])
 boot.round(4)
 
 # %%
@@ -263,7 +263,7 @@ for lab, dct in named.items():
     s = (norm[ww.index] * ww).sum(1)
     sens_rows.append({"criterion": f"scheme: {lab}", "factor": np.nan, "winner": s.idxmax(), "winner_score": s.max(),
                       "runner_up": s.sort_values().index[-2], "margin": s.max() - s.sort_values().iloc[-2]})
-sens = save_table(pd.DataFrame(sens_rows), "selection_weight_sensitivity", index=False)
+sens = pd.DataFrame(sens_rows)
 
 # Sensitivity 3: 10,000 random weight vectors from a Dirichlet distribution centred on the chosen weights
 rng = np.random.RandomState(SEED)
@@ -271,8 +271,8 @@ W = rng.dirichlet(20 * w.values, size=10_000)
 wins = pd.Series(norm[w.index].values.dot(W.T).argmax(0)).map(dict(enumerate(norm.index))).value_counts(normalize=True)
 W_u = rng.dirichlet(np.ones(len(w)), size=10_000)
 wins_u = pd.Series(norm[w.index].values.dot(W_u.T).argmax(0)).map(dict(enumerate(norm.index))).value_counts(normalize=True)
-win_freq = save_table(pd.DataFrame({"P(win) - Dirichlet around chosen weights": wins,
-                                    "P(win) - uniform random weights": wins_u}).fillna(0), "selection_weight_win_frequency")
+win_freq = pd.DataFrame({"P(win) - Dirichlet around chosen weights": wins,
+                         "P(win) - uniform random weights": wins_u}).fillna(0)
 display(sens.round(3)); display(win_freq.round(3))
 
 # %%
@@ -337,4 +337,4 @@ for other in [n for n in models if n != selected]:
     lo, hi = np.percentile(dd, [2.5, 97.5])
     trows.append({"A (selected)": selected, "B": other, "delta_observed": macro_f1_fast(yte, test_pred[selected]) - macro_f1_fast(yte, test_pred[other]),
                   "ci95_low": lo, "ci95_high": hi, "CI_excludes_0": (lo > 0) or (hi < 0)})
-save_table(pd.DataFrame(trows).set_index("B"), "selection_test_bootstrap").round(4)
+pd.DataFrame(trows).set_index("B").round(4)

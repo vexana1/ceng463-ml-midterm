@@ -51,7 +51,6 @@ def run_grid(name, pipe, grid):
         out[f"cv_{m}"] = r[f"mean_test_{m}"]; out[f"cv_{m}_std"] = r[f"std_test_{m}"]
     out["train_macro_f1"] = r["mean_train_macro_f1"]; out["fit_s"] = r["mean_fit_time"]
     out = out.sort_values("cv_macro_f1", ascending=False).reset_index(drop=True)
-    save_table(out, f"trees_grid_{name}", index=False)
     print(f"{name:14s} best CV Macro-F1 {gs.best_score_:.4f}  {gs.best_params_}  ({time.time()-t:.0f}s, {len(out)} configs)")
     return gs, out
 
@@ -71,7 +70,7 @@ dt_tab.head(10).round(4)
 # %%
 # Gini vs entropy: best configuration of each criterion, and depth curves for both
 crit = dt_tab.loc[dt_tab.groupby("criterion")["cv_macro_f1"].idxmax()]
-save_table(crit.set_index("criterion"), "trees_dt_gini_vs_entropy")
+crit.set_index("criterion")
 fig, axes = plt.subplots(1, 2, figsize=(13, 4))
 for c, g in dt_tab[(dt_tab.min_samples_leaf == 1) & (dt_tab.ccp_alpha == 0.0) & (dt_tab.class_weight == "balanced")].groupby("criterion"):
     g = g.assign(depth=g.max_depth.fillna(30).astype(int)).sort_values("depth")
@@ -117,7 +116,7 @@ for leaf in np.unique(leaf_tr):
                  "n_val": int((leaf_va == leaf).sum()),
                  "val_yes_rate": y_val.values[leaf_va == leaf].mean() if (leaf_va == leaf).any() else np.nan,
                  "predicted": ["no", "yes"][int(t.value[leaf][0].argmax())]})
-paths = save_table(pd.DataFrame(rows).sort_values("train_yes_rate", ascending=False), "trees_small_tree_paths", index=False)
+paths = pd.DataFrame(rows).sort_values("train_yes_rate", ascending=False)
 paths
 
 # %% [markdown]
@@ -159,7 +158,7 @@ for mf in [1, "sqrt", 0.3, 0.6, 1.0]:
     single = np.mean([f1_score(y_val, p >= 0.5, average="macro") for p in P])
     rf_study.append({"factor": "max_features", "value": str(mf), "train_macro_f1": a, "val_macro_f1": b,
                      "mean_pairwise_tree_corr": mean_corr, "mean_single_tree_val_macro_f1": single})
-rf_study = save_table(pd.DataFrame(rf_study), "trees_rf_factor_study", index=False)
+rf_study = pd.DataFrame(rf_study)
 rf_study.round(4)
 
 # %%
@@ -254,7 +253,7 @@ for name, est in final.items():
                  "train_time_s": fit_s, "inference_time_ms_per_1k": 1000 * inf_s / len(X_val) * 1000})
     if name != "LogReg (reference)":
         joblib.dump(est, MODELS_DIR / f"trees_{name}.joblib")
-comp = save_table(pd.DataFrame(rows).set_index("model"), "trees_final_comparison")
+comp = pd.DataFrame(rows).set_index("model")
 comp.round(4)
 
 # %%
@@ -298,7 +297,7 @@ for name in ["DecisionTree", "RandomForest", "GradientBoosting", "AdaBoost"]:
     imp_rows[(name, "permutation mean")] = pd.Series(pi.importances_mean, index=orig_cols)
     imp_rows[(name, "permutation std")] = pd.Series(pi.importances_std, index=orig_cols)
 imp = pd.DataFrame(imp_rows)
-save_table(imp, "trees_feature_importance")
+imp
 imp.round(4)
 
 # %%
@@ -335,7 +334,7 @@ noise_demo = pd.DataFrame({"MDI": pd.Series(mdi_noise), "permutation_mean": pd.S
                            "permutation_std": pd.Series(pi_n.importances_std, index=orig_cols_n)})
 noise_demo["MDI_rank"] = noise_demo.MDI.rank(ascending=False).astype(int)
 noise_demo["perm_rank"] = noise_demo.permutation_mean.rank(ascending=False).astype(int)
-noise_demo = save_table(noise_demo.sort_values("MDI", ascending=False), "trees_importance_noise_demo")
+noise_demo = noise_demo.sort_values("MDI", ascending=False)
 noise_demo.round(4)
 
 # %%

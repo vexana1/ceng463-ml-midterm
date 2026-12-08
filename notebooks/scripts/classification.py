@@ -109,7 +109,6 @@ def tidy(name):
     return out.sort_values("cv_macro_f1", ascending=False).reset_index(drop=True)
 
 for name in searches:
-    save_table(tidy(name), f"clf_grid_{name}", index=False)
     display(tidy(name).head(8))
 
 # %%
@@ -152,8 +151,8 @@ for name, est in final.items():
     val_rows.append({"model": name, **binary_report(y_val, p, s), "inference_s": inf})
     joblib.dump(est, MODELS_DIR / f"clf_{name.split()[0]}.joblib")
 
-cv_tab = save_table(pd.DataFrame(cv_rows).set_index("model"), "clf_cv_final")
-val_tab = save_table(pd.DataFrame(val_rows).set_index("model"), "clf_validation_metrics")
+cv_tab = pd.DataFrame(cv_rows).set_index("model")
+val_tab = pd.DataFrame(val_rows).set_index("model")
 display(cv_tab.round(4)); display(val_tab.round(4))
 
 # %%
@@ -193,7 +192,7 @@ for name in searches:
                      "VAL macro_f1 @chosen": f1_score(y_val, pv, average="macro"),
                      "VAL recall_yes @chosen": binary_report(y_val, pv)["recall_yes"],
                      "VAL precision_yes @chosen": binary_report(y_val, pv)["precision_yes"]})
-thr_tab = save_table(pd.DataFrame(thr_rows).set_index("model"), "clf_threshold_tuning")
+thr_tab = pd.DataFrame(thr_rows).set_index("model")
 display(thr_tab.round(4))
 
 fig, ax = plt.subplots(figsize=(7, 4))
@@ -239,7 +238,7 @@ for (m, v), est in variants.items():
     imb_rows.append({"model": m, "intervention": v, "cv_macro_f1": cv["test_macro_f1"].mean(),
                      **{k: rep[k] for k in ["accuracy", "macro_f1", "recall_no", "recall_yes",
                                             "precision_yes", "f1_yes", "roc_auc", "pr_auc", "FN", "FP"]}})
-imb = save_table(pd.DataFrame(imb_rows).set_index(["model", "intervention"]), "clf_imbalance")
+imb = pd.DataFrame(imb_rows).set_index(["model", "intervention"])
 display(imb.round(4))
 
 # %%
@@ -264,7 +263,7 @@ for ax, name in zip(axes, searches):
     ax.set_title(f"{name} (t={chosen_thr[name]:.2f})")
 fig.suptitle("Confusion matrices – validation set, OOF-chosen thresholds")
 fig.savefig(FIGURES / "clf_confusion_matrices_tuned_threshold.png"); plt.show()
-display(save_table(pd.DataFrame(tuned_rows).set_index("model"), "clf_validation_metrics_tuned_threshold").round(4))
+display(pd.DataFrame(tuned_rows).set_index("model").round(4))
 
 # %% [markdown]
 # **Finalised-candidate rule (fixed before looking at validation results):** a candidate is
@@ -304,7 +303,7 @@ for col in ["poutcome", "contact", "month", "housing", "loan", "prev_contacted",
                          "FN_rate_among_pos": (g.error == "FN").sum() / max(g.y_true.sum(), 1),
                          "FP_rate_among_neg": (g.error == "FP").sum() / max((g.y_true == 0).sum(), 1),
                          "share_of_all_FN": (g.error == "FN").sum() / (ev.error == "FN").sum()})
-grp = save_table(pd.DataFrame(grp_rows).set_index(["feature", "value"]), "clf_error_by_group")
+grp = pd.DataFrame(grp_rows).set_index(["feature", "value"])
 grp.round(3)
 
 # %%
@@ -312,7 +311,7 @@ grp.round(3)
 ev["outcome"] = np.select([(ev.y_true == 1) & (ev.y_pred == 1), ev.error == "FN", ev.error == "FP"], ["TP", "FN", "FP"], "TN")
 prof = ev.groupby("outcome")[["age", "balance", "day", "campaign", "previous", "pdays", "p_yes"]].median()
 prof["n"] = ev.outcome.value_counts()
-save_table(prof, "clf_error_numeric_profile")
+prof
 prof
 
 # %%

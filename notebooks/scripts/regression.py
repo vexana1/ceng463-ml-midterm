@@ -48,7 +48,7 @@ desc["n_missing"] = df.isna().sum()
 p25, p75 = df.quantile(.25), df.quantile(.75); iqr = p75 - p25
 desc["n_IQR_outliers"] = ((df < p25 - 1.5 * iqr) | (df > p75 + 1.5 * iqr)).sum()
 desc["pct_IQR_outliers"] = 100 * desc["n_IQR_outliers"] / len(df)
-save_table(desc, "reg_audit")
+desc
 
 # %%
 cap = df[CAL_TARGET].max()
@@ -62,7 +62,7 @@ fig.savefig(FIGURES / "reg_target_distribution.png"); plt.show()
 
 # %%
 corr = df.corr()
-save_table(corr, "reg_correlation")
+corr
 fig, ax = plt.subplots(figsize=(7, 6))
 im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1)
 ax.set_xticks(range(len(corr))); ax.set_xticklabels(corr.columns, rotation=60, ha="right")
@@ -76,7 +76,7 @@ fig.savefig(FIGURES / "reg_correlation.png"); plt.show()
 pairs = (corr.where(np.triu(np.ones(corr.shape, bool), 1)).stack().rename("r").reset_index()
          .assign(abs_r=lambda d: d.r.abs()).sort_values("abs_r", ascending=False))
 pairs = pairs[(pairs.level_0 != CAL_TARGET) & (pairs.level_1 != CAL_TARGET)].head(5)
-save_table(pairs.set_index(["level_0", "level_1"]), "reg_high_corr_pairs")
+pairs.set_index(["level_0", "level_1"])
 
 # %%
 fig, axes = plt.subplots(2, 4, figsize=(15, 6))
@@ -94,7 +94,7 @@ part = pd.DataFrame({"n": [len(tr), len(va), len(te)],
                      "target_std": [y.iloc[tr].std(), y.iloc[va].std(), y.iloc[te].std()],
                      "pct_capped": [100 * (y.iloc[i] >= cap - 1e-6).mean() for i in (tr, va, te)]},
                     index=["train", "validation", "test"])
-save_table(part, "reg_split_sizes")
+part
 
 # %% [markdown]
 # ## (b) Models (all preprocessing inside pipelines → fitted on training folds only)
@@ -126,12 +126,6 @@ for name, (pipe, grid) in searches.items():
     gs = GridSearchCV(pipe, grid, cv=kf, scoring=SCORING, refit="rmse", n_jobs=-1, return_train_score=True)
     gs.fit(X_train, y_train); best[name] = gs
     print(f"{name:12s} CV RMSE = {-gs.best_score_:.4f}  params={gs.best_params_}  ({time.time()-t:.0f}s)")
-    r = pd.DataFrame(gs.cv_results_)
-    cols = [c for c in r.columns if c.startswith("param_")]
-    out = r[cols].rename(columns=lambda c: c.replace("param_model__", ""))
-    out["cv_rmse"] = -r["mean_test_rmse"]; out["cv_rmse_std"] = r["std_test_rmse"]
-    out["train_rmse"] = -r["mean_train_rmse"]; out["cv_r2"] = r["mean_test_r2"]
-    save_table(out.sort_values("cv_rmse").reset_index(drop=True), f"reg_grid_{name}", index=False)
 
 final = {
     "Dummy (mean)": tree(DummyRegressor(strategy="mean")),
@@ -156,7 +150,7 @@ tr_s, va_s = validation_curve(poly_pipe, X_train, y_train, param_name="poly__deg
 poly_curve = pd.DataFrame({"degree": degrees, "n_features": [PolynomialFeatures(d, include_bias=False).fit(X_train).n_output_features_ for d in degrees],
                            "train_rmse": -tr_s.mean(1), "cv_rmse_median": -np.median(va_s, 1),
                            "cv_rmse_mean": -va_s.mean(1), "cv_rmse_max_fold": -va_s.min(1)})
-save_table(poly_curve.set_index("degree"), "reg_poly_complexity")
+poly_curve.set_index("degree")
 poly_curve
 
 # %%
@@ -167,7 +161,7 @@ tr_d, va_d = validation_curve(tree(DecisionTreeRegressor(random_state=SEED)), X_
                               scoring="neg_root_mean_squared_error", n_jobs=-1)
 depth_curve = pd.DataFrame({"max_depth": depths, "train_rmse": -tr_d.mean(1), "cv_rmse": -va_d.mean(1),
                             "cv_rmse_std": va_d.std(1)})
-save_table(depth_curve.set_index("max_depth"), "reg_tree_depth_complexity")
+depth_curve.set_index("max_depth")
 
 # (c3) Learning curve (training-set size) for OLS and the tuned tree
 sizes = np.linspace(0.05, 1.0, 10)
@@ -236,9 +230,9 @@ coef = pd.DataFrame({name: final[name].fit(X_train, y_train).named_steps["model"
                      for name in ("OLS", "Ridge", "Lasso")}, index=FEATURES)
 coef.loc["n_nonzero"] = (coef.abs() > 1e-10).sum()
 coef.loc["L2_norm"] = np.sqrt((coef.iloc[:-1] ** 2).sum())
-save_table(coef, "reg_coefficients")
+coef
 nz = pd.DataFrame({"alpha": path_alphas["Lasso"], "n_nonzero": (np.abs(paths["Lasso"]) > 1e-10).sum(1)})
-save_table(nz.iloc[::6].set_index("alpha"), "reg_lasso_sparsity")
+nz.iloc[::6].set_index("alpha")
 coef
 
 # %%
@@ -263,7 +257,7 @@ for k, arr in bs.items():
         j = FEATURES.index(f)
         rows.append({"model": k, "feature": f, "coef_mean": arr[:, j].mean(), "coef_std": arr[:, j].std(),
                      "pct_zero": 100 * (np.abs(arr[:, j]) < 1e-10).mean()})
-stab = save_table(pd.DataFrame(rows).set_index(["model", "feature"]), "reg_coef_bootstrap_stability")
+stab = pd.DataFrame(rows).set_index(["model", "feature"])
 stab.round(4)
 
 # %%
@@ -315,12 +309,12 @@ ev["capped"] = ev["actual"] >= cap - 1e-6
 band = pd.cut(ev["actual"], [0, 1, 2, 3, 4, 4.99, 5.01], labels=["<1", "1-2", "2-3", "3-4", "4-4.99", "capped (5.0)"])
 bands = ev.groupby(band, observed=True).agg(n=("residual", "size"), mean_residual=("residual", "mean"),
                                             MAE=("abs_res", "mean"), RMSE=("residual", lambda s: np.sqrt((s ** 2).mean())))
-save_table(bands, "reg_residuals_by_band")
+bands
 bands
 
 # %%
 top = ev.sort_values("abs_res", ascending=False).head(10)
-save_table(top.reset_index().rename(columns={"index": "row_id"}), "reg_top_residuals", index=False)
+top.reset_index().rename(columns={"index": "row_id"})
 top
 
 # %%

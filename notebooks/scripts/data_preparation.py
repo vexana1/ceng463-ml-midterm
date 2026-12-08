@@ -38,7 +38,7 @@ raw.head()
 # %%
 cls = raw[TARGET].value_counts().to_frame("count")
 cls["proportion"] = cls["count"] / len(raw)
-save_table(cls, "prep_class_distribution")
+cls
 
 # %%
 # Audit table: one row per column
@@ -94,7 +94,7 @@ for c in num_cols:
                      "n_outliers": int(((s < lo) | (s > hi)).sum()),
                      "pct_outliers": 100 * ((s < lo) | (s > hi)).mean(),
                      "skew": s.skew()})
-save_table(pd.DataFrame(iqr_rows).set_index("column"), "prep_outliers_iqr")
+pd.DataFrame(iqr_rows).set_index("column")
 
 # %%
 fig, axes = plt.subplots(2, 4, figsize=(14, 6))
@@ -129,7 +129,7 @@ sizes = pd.DataFrame({
     "n_pos": [y.iloc[tr].sum(), y.iloc[va].sum(), y.iloc[te].sum(), y.sum()],
 }, index=["train", "validation", "test", "total"])
 sizes["pos_rate"] = sizes["n_pos"] / sizes["n"]
-save_table(sizes, "prep_split_sizes")
+sizes
 
 # %%
 # Quantify class-proportion deviation over many seeds, for the full data and for small subsamples
@@ -155,7 +155,7 @@ def deviation_study(y_full, n_rows, n_seeds=200):
 dev = pd.concat([deviation_study(y, n) for n in (len(y), 2000, 300)], ignore_index=True)
 dev_summary = (dev.groupby(["n_rows", "sampling", "part"])["abs_dev_pp"]
                .agg(["mean", "std", "max"]).unstack("part"))
-save_table(dev_summary, "prep_stratified_vs_random")
+dev_summary
 
 # %%
 fig, axes = plt.subplots(1, 3, figsize=(14, 3.6), sharey=False)
@@ -209,7 +209,7 @@ relevance = pd.DataFrame({
     "k-NN": ["needed", "critical (distance)", "needed", "yes"],
     "Trees / ensembles": ["needed by sklearn trees*", "not needed (split invariance)", "one-hot or ordinal", "yes"],
 }, index=["imputation", "scaling", "categorical encoding", "fit on train fold only"]).T
-save_table(relevance, "prep_transform_relevance")
+relevance
 
 # %% [markdown]
 # _Interpretation: see the report._
