@@ -28,6 +28,13 @@ def tex(df, name, index=False, col_format=None):
     (OUT / f"{name}.tex").write_text(s, encoding="utf-8")
 
 
+def num(v):
+    """Compact number for tables: 18.0 -> 18, 448.0 -> 448, blank for missing."""
+    if pd.isna(v) or v == "":
+        return ""
+    return f"{float(v):g}"
+
+
 def esc(s):
     return str(s).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
 
@@ -57,8 +64,9 @@ tex(pd.DataFrame({"Procedure": leak["procedure"].map(esc),
 audit = rd("prep_audit")
 tex(pd.DataFrame({"Column": audit["column"].map(esc), "Type": audit["type"], "Unique": audit["n_unique"],
                   "Unknown (\\%)": audit["pct_unknown"].map("{:.1f}".format),
-                  "Min": audit["min"].fillna(""), "Median": audit["median"].fillna(""), "Max": audit["max"].fillna(""),
-                  "Note": audit["note"].fillna("").map(esc)}), "t_audit", col_format="llrrrrrp{6.5cm}")
+                  "Min": audit["min"].map(num), "Median": audit["median"].map(num), "Max": audit["max"].map(num),
+                  "Note": audit["note"].fillna("").map(esc).str.replace("->", r"$\rightarrow$", regex=False)}),
+    "t_audit", col_format="llrrrrrp{6.5cm}")
 
 # ---------------------------------------------------------------- classification
 clf_sum = json.loads((ROOT / "results" / "clf_summary.json").read_text())
@@ -110,7 +118,7 @@ tex(m2, "t_clf_misclassified")
 reg = rd("reg_results")
 tex(pd.DataFrame({"Model": reg["model"], "CV RMSE": [pm(m, s) for m, s in zip(reg.cv_rmse, reg.cv_rmse_std)],
                   "Val MAE (\\$)": reg["val_MAE_usd"].map("{:,.0f}".format), "Val RMSE (\\$)": reg["val_RMSE_usd"].map("{:,.0f}".format),
-                  "Val $R^2$": reg["val_R2"].map("{:.3f}".format), "Fit (s)": reg["fit_s"].map("{:.2f}".format)}), "t_reg_results")
+                  "Val $R^2$": reg["val_R2"].map(lambda v: f"{v:.3f}".replace("-0.000", "0.000")), "Fit (s)": reg["fit_s"].map("{:.2f}".format)}), "t_reg_results")
 
 poly = rd("reg_poly_complexity")
 tex(pd.DataFrame({"Degree": poly["degree"], "Features": poly["n_features"], "Train RMSE": poly["train_rmse"].map("{:.3f}".format),
