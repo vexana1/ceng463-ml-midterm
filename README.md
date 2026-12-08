@@ -8,7 +8,6 @@ tree ensembles, robustness and model selection.
 src/                 shared code: seed & paths (config.py), data loading + fixed splits (data.py),
                      leakage-safe preprocessing pipelines (pipeline.py), metrics/helpers (utils.py)
 notebooks/           one executed notebook per topic (see table below)
-notebooks/scripts/   plain-Python sources of the notebooks ("# %%" cells)
 data/raw/            Bank Marketing (UCI, CC BY 4.0) and California Housing (scikit-learn cache)
 data/splits/         row indices of the fixed train/validation/test partitions (seed 42)
 results/tables/      the result tables behind the report's tables (.csv); all other
@@ -16,7 +15,7 @@ results/tables/      the result tables behind the report's tables (.csv); all ot
 results/figures/     the six figures used in the report (.png); all other plots are shown
                      in the executed notebooks
 report/              IEEE-style LaTeX report (main.tex) and the six figures it uses
-tools/               py2nb.py (builds notebooks from notebooks/scripts), classification_summary.py
+tools/               classification_summary.py (validation summary of all eight classifiers)
 ```
 
 ## Notebooks
@@ -42,7 +41,6 @@ jupyter nbconvert --to notebook --execute --inplace model_selection.ipynb   # lo
 cd ..
 python tools/classification_summary.py   # validation summary of all eight classifiers
 ```
-To rebuild a notebook from its source: `python tools/py2nb.py notebooks/scripts/classification.py notebooks/classification.ipynb`.
 
 ## Protocol (summary)
 * Fixed seed 42; stratified 60/20/20 split for classification, random 60/20/20 for regression.

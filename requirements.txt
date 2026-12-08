@@ -2,7 +2,6 @@ numpy>=1.26,<2.3
 pandas>=2.1,<2.4
 scikit-learn>=1.5,<1.8
 matplotlib>=3.8,<3.11
-seaborn>=0.13,<0.14
 scipy>=1.11,<1.16
 jupyter>=1.0
 ipykernel>=6.29
