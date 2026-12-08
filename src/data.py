@@ -44,6 +44,7 @@ def make_split(y: pd.Series, seed: int = SEED, stratify: bool = True):
 
 
 def save_split(train, val, test, name="bank"):
+    """Store the row indices of each partition in data/splits/ so every notebook uses the same split."""
     for part, arr in (("train", train), ("val", val), ("test", test)):
         np.save(SPLITS_DIR / f"{name}_{part}_idx.npy", arr)
 
@@ -73,6 +74,7 @@ CAL_TARGET = "MedHouseVal"   # median house value of the block group, in units o
 
 
 def load_california() -> pd.DataFrame:
+    """California Housing from the local scikit-learn cache in data/raw/california/."""
     from sklearn.datasets import fetch_california_housing
     home = DATA_RAW / "california"
     home.mkdir(parents=True, exist_ok=True)

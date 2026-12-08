@@ -255,10 +255,8 @@ def selection_demo(n_rows, n_noise=500, k=20):
     noise = np.random.RandomState(SEED + 1).randn(len(Xs), n_noise)
     # VALID: preprocessing + selection inside each training fold
     from sklearn.compose import ColumnTransformer
-    Xs_aug = Xs.copy()
-    for j in range(n_noise):
-        Xs_aug[f"noise_{j}"] = noise[:, j]
     noise_cols = [f"noise_{j}" for j in range(n_noise)]
+    Xs_aug = pd.concat([Xs, pd.DataFrame(noise, index=Xs.index, columns=noise_cols)], axis=1)
     prep_aug = ColumnTransformer([("base", make_preprocessor(scale=True), list(Xs.columns)),
                                   ("noise", StandardScaler(), noise_cols)])
     valid = Pipeline([("prep", prep_aug), ("select", SelectKBest(f_classif, k=k)), ("model", lr())])

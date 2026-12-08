@@ -13,17 +13,20 @@ RESULTS = ROOT / "results"
 
 
 def save_table(df, name, index=True, floatfmt="%.4f"):
+    """Save a result table as CSV and as a LaTeX table in results/tables/."""
     df.to_csv(TABLES / f"{name}.csv", index=index)
     df.to_latex(TABLES / f"{name}.tex", index=index, float_format=floatfmt.__mod__, escape=True)
     return df
 
 
 def save_json(obj, name):
+    """Write a summary dictionary to results/<name>.json."""
     with open(RESULTS / f"{name}.json", "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=2, default=str)
 
 
 def load_json(name):
+    """Read results/<name>.json written by an earlier notebook."""
     with open(RESULTS / f"{name}.json", encoding="utf-8") as f:
         return json.load(f)
 

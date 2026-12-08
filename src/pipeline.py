@@ -24,4 +24,5 @@ def make_preprocessor(scale: bool = True, numeric=NUMERIC, categorical=CATEGORIC
 
 
 def make_model_pipeline(model, scale: bool = True):
+    """Preprocessing + model in one Pipeline, so CV refits the preprocessing on each training fold."""
     return Pipeline([("prep", make_preprocessor(scale=scale)), ("model", model)])
