@@ -288,7 +288,7 @@ print(ev["error"].value_counts())
 fn = ev[ev.error == "FN"].nsmallest(10, "p_yes")
 fp = ev[ev.error == "FP"].nlargest(10, "p_yes")
 mis = pd.concat([fn, fp])
-save_table(mis.reset_index().rename(columns={"index": "row_id"}), "clf_misclassified_examples", index=False, floatfmt="%.3f")
+save_table(mis.reset_index().rename(columns={"index": "row_id"}), "clf_misclassified_examples", index=False)
 mis
 
 # %%
@@ -312,7 +312,7 @@ grp.round(3)
 ev["outcome"] = np.select([(ev.y_true == 1) & (ev.y_pred == 1), ev.error == "FN", ev.error == "FP"], ["TP", "FN", "FP"], "TN")
 prof = ev.groupby("outcome")[["age", "balance", "day", "campaign", "previous", "pdays", "p_yes"]].median()
 prof["n"] = ev.outcome.value_counts()
-save_table(prof, "clf_error_numeric_profile", floatfmt="%.3f")
+save_table(prof, "clf_error_numeric_profile")
 prof
 
 # %%

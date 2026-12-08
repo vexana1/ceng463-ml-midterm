@@ -70,7 +70,7 @@ special = {
     "month": "proxy for time/campaign period",
 }
 audit["note"] = [special.get(c, "") for c in audit.index]
-save_table(audit, "prep_audit", floatfmt="%.2f")
+save_table(audit, "prep_audit")
 
 # %%
 # Duplicates: full rows, and after dropping the leaky 'duration' column (what the models actually see)
@@ -94,7 +94,7 @@ for c in num_cols:
                      "n_outliers": int(((s < lo) | (s > hi)).sum()),
                      "pct_outliers": 100 * ((s < lo) | (s > hi)).mean(),
                      "skew": s.skew()})
-save_table(pd.DataFrame(iqr_rows).set_index("column"), "prep_outliers_iqr", floatfmt="%.2f")
+save_table(pd.DataFrame(iqr_rows).set_index("column"), "prep_outliers_iqr")
 
 # %%
 fig, axes = plt.subplots(2, 4, figsize=(14, 6))
@@ -155,7 +155,7 @@ def deviation_study(y_full, n_rows, n_seeds=200):
 dev = pd.concat([deviation_study(y, n) for n in (len(y), 2000, 300)], ignore_index=True)
 dev_summary = (dev.groupby(["n_rows", "sampling", "part"])["abs_dev_pp"]
                .agg(["mean", "std", "max"]).unstack("part"))
-save_table(dev_summary, "prep_stratified_vs_random", floatfmt="%.3f")
+save_table(dev_summary, "prep_stratified_vs_random")
 
 # %%
 fig, axes = plt.subplots(1, 3, figsize=(14, 3.6), sharey=False)

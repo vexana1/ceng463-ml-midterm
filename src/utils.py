@@ -12,10 +12,9 @@ from .config import TABLES, ROOT
 RESULTS = ROOT / "results"
 
 
-def save_table(df, name, index=True, floatfmt="%.4f"):
-    """Save a result table as CSV and as a LaTeX table in results/tables/."""
+def save_table(df, name, index=True):
+    """Save a result table as CSV in results/tables/."""
     df.to_csv(TABLES / f"{name}.csv", index=index)
-    df.to_latex(TABLES / f"{name}.tex", index=index, float_format=floatfmt.__mod__, escape=True)
     return df
 
 

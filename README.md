@@ -11,10 +11,10 @@ notebooks/           one executed notebook per topic (see table below)
 notebooks/scripts/   plain-Python sources of the notebooks ("# %%" cells)
 data/raw/            Bank Marketing (UCI, CC BY 4.0) and California Housing (scikit-learn cache)
 data/splits/         row indices of the fixed train/validation/test partitions (seed 42)
-results/tables/      all tables (.csv and LaTeX .tex)
+results/tables/      all result tables (.csv)
 results/figures/     all figures (.png)
-report/              IEEE-style LaTeX report (main.tex) + copies of tables/figures
-tools/               py2nb.py (builds notebooks from notebooks/scripts), collect_report_assets.py
+report/              IEEE-style LaTeX report (main.tex) and the six figures it uses
+tools/               py2nb.py (builds notebooks from notebooks/scripts), classification_summary.py
 ```
 
 ## Notebooks
@@ -38,7 +38,7 @@ jupyter nbconvert --to notebook --execute --inplace regression.ipynb
 jupyter nbconvert --to notebook --execute --inplace tree_ensembles.ipynb
 jupyter nbconvert --to notebook --execute --inplace model_selection.ipynb   # loads the test set once
 cd ..
-python tools/collect_report_assets.py   # copy tables/figures into report/
+python tools/classification_summary.py   # validation summary of all eight classifiers
 ```
 To rebuild a notebook from its source: `python tools/py2nb.py notebooks/scripts/classification.py notebooks/classification.ipynb`.
 

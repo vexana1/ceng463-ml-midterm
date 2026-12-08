@@ -1,9 +1,0 @@
-leaf,rule,n_train,train_yes_rate,n_val,val_yes_rate,predicted
-14,poutcome_success > 0.50 AND campaign > 6.50 AND campaign > 10.00,1,1.0,0,,yes
-11,poutcome_success > 0.50 AND campaign <= 6.50 AND housing_no > 0.50,601,0.7004991680532446,224,0.7142857142857143,yes
-10,poutcome_success > 0.50 AND campaign <= 6.50 AND housing_no <= 0.50,281,0.5266903914590747,86,0.5697674418604651,yes
-3,poutcome_success <= 0.50 AND contact_missing <= 0.50 AND housing_yes <= 0.50,9216,0.16015625,3048,0.16338582677165353,yes
-4,poutcome_success <= 0.50 AND contact_missing <= 0.50 AND housing_yes > 0.50,9234,0.08598657136668833,3091,0.08411517308314462,no
-6,poutcome_success <= 0.50 AND contact_missing > 0.50 AND marital_married <= 0.50,3028,0.05812417437252312,949,0.04952581664910432,no
-7,poutcome_success <= 0.50 AND contact_missing > 0.50 AND marital_married > 0.50,4755,0.03301787592008412,1642,0.02679658952496955,no
-13,poutcome_success > 0.50 AND campaign > 6.50 AND campaign <= 10.00,10,0.0,2,0.0,no

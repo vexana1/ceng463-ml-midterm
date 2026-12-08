@@ -48,7 +48,7 @@ desc["n_missing"] = df.isna().sum()
 p25, p75 = df.quantile(.25), df.quantile(.75); iqr = p75 - p25
 desc["n_IQR_outliers"] = ((df < p25 - 1.5 * iqr) | (df > p75 + 1.5 * iqr)).sum()
 desc["pct_IQR_outliers"] = 100 * desc["n_IQR_outliers"] / len(df)
-save_table(desc, "reg_audit", floatfmt="%.3f")
+save_table(desc, "reg_audit")
 
 # %%
 cap = df[CAL_TARGET].max()
@@ -62,7 +62,7 @@ fig.savefig(FIGURES / "reg_target_distribution.png"); plt.show()
 
 # %%
 corr = df.corr()
-save_table(corr, "reg_correlation", floatfmt="%.2f")
+save_table(corr, "reg_correlation")
 fig, ax = plt.subplots(figsize=(7, 6))
 im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1)
 ax.set_xticks(range(len(corr))); ax.set_xticklabels(corr.columns, rotation=60, ha="right")
@@ -76,7 +76,7 @@ fig.savefig(FIGURES / "reg_correlation.png"); plt.show()
 pairs = (corr.where(np.triu(np.ones(corr.shape, bool), 1)).stack().rename("r").reset_index()
          .assign(abs_r=lambda d: d.r.abs()).sort_values("abs_r", ascending=False))
 pairs = pairs[(pairs.level_0 != CAL_TARGET) & (pairs.level_1 != CAL_TARGET)].head(5)
-save_table(pairs.set_index(["level_0", "level_1"]), "reg_high_corr_pairs", floatfmt="%.3f")
+save_table(pairs.set_index(["level_0", "level_1"]), "reg_high_corr_pairs")
 
 # %%
 fig, axes = plt.subplots(2, 4, figsize=(15, 6))
@@ -238,7 +238,7 @@ coef.loc["n_nonzero"] = (coef.abs() > 1e-10).sum()
 coef.loc["L2_norm"] = np.sqrt((coef.iloc[:-1] ** 2).sum())
 save_table(coef, "reg_coefficients")
 nz = pd.DataFrame({"alpha": path_alphas["Lasso"], "n_nonzero": (np.abs(paths["Lasso"]) > 1e-10).sum(1)})
-save_table(nz.iloc[::6].set_index("alpha"), "reg_lasso_sparsity", floatfmt="%.4g")
+save_table(nz.iloc[::6].set_index("alpha"), "reg_lasso_sparsity")
 coef
 
 # %%
@@ -290,7 +290,7 @@ for name, est in final.items():
                  "cv_r2": cv["test_r2"].mean(),
                  "val_MAE": mae, "val_RMSE": rmse, "val_R2": r2_score(y_val, p),
                  "val_MAE_usd": mae * USD, "val_RMSE_usd": rmse * USD, "fit_s": fit_s})
-res = save_table(pd.DataFrame(rows).set_index("model"), "reg_results", floatfmt="%.4f")
+res = save_table(pd.DataFrame(rows).set_index("model"), "reg_results")
 res.round(4)
 
 # %%
@@ -320,7 +320,7 @@ bands
 
 # %%
 top = ev.sort_values("abs_res", ascending=False).head(10)
-save_table(top.reset_index().rename(columns={"index": "row_id"}), "reg_top_residuals", index=False, floatfmt="%.3f")
+save_table(top.reset_index().rename(columns={"index": "row_id"}), "reg_top_residuals", index=False)
 top
 
 # %%
